@@ -1,0 +1,63 @@
+{% extends "homepage/base.html" %}
+{% load static %}
+{% block title %}About Us | Kenz-Awesome Fashion{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/about.css' %}">{% endblock %}
+{% block content %}
+<section class="about-section">
+    <div class="about-intro">
+        <p class="eyebrow">THE STORY BEHIND THE STYLE</p>
+        <h1>About Kenz-Awesome Fashion</h1>
+        <p class="about-lead">Welcome to Kenz-Awesome Fashion, where style meets creativity and every outfit tells a story.</p>
+        <p>We believe fashion is more than just what you wear. It is a way to express your personality, confidence, and individuality.</p>
+    </div>
+
+    <div class="about-layout">
+        <aside class="about-image">
+            {% if about_image %}
+                <figure class="about-image-frame">
+                    <img src="{{ about_image.image.url }}" alt="{{ about_image.title }}">
+                    <figcaption><span>KENZ-AWESOME</span><span>{{ about_image.title }}</span></figcaption>
+                </figure>
+            {% else %}
+                <div class="about-image-placeholder"><span>A portrait of the Kenz-Awesome story</span></div>
+            {% endif %}
+            <p class="image-note">Style is personal. Make it yours.</p>
+        </aside>
+
+        <div class="about-content">
+            <article class="about-story">
+                <span class="section-number">01 / OUR STORY</span>
+                <h2>Who We Are</h2>
+                <p>Kenz-Awesome Fashion is a fashion brand built around creativity, style, and the beauty of self-expression. Our goal is to celebrate individuality through fashion and inspire people to feel confident in what they wear.</p>
+            </article>
+            <article class="about-mission">
+                <span class="section-number">02 / OUR PURPOSE</span>
+                <h2>Our Mission</h2>
+                <p>Our mission is to inspire confidence and creativity through fashion by providing unique style ideas and signature pieces that allow individuals to express themselves effortlessly.</p>
+            </article>
+            <article class="about-vision">
+                <span class="section-number">03 / OUR FUTURE</span>
+                <h2>Our Vision</h2>
+                <p>We envision becoming a recognized fashion brand known for creativity, originality, and a passion for style. We aim to make every fashion experience memorable.</p>
+            </article>
+            <article class="about-values">
+                <span class="section-number">04 / WHAT GUIDES US</span>
+                <h2>What We Believe In</h2>
+                <ul>
+                    <li><strong>Creativity</strong><span>Embracing fresh ideas and unique styles.</span></li>
+                    <li><strong>Confidence</strong><span>Encouraging everyone to own their style.</span></li>
+                    <li><strong>Originality</strong><span>Celebrating individuality and self-expression.</span></li>
+                    <li><strong>Passion</strong><span>Bringing enthusiasm and dedication to fashion.</span></li>
+                </ul>
+            </article>
+        </div>
+    </div>
+
+    <div class="about-closing">
+        <p class="eyebrow">THE KENZ-AWESOME PHILOSOPHY</p>
+        <h2>Express yourself.<br><em>Own your style.</em></h2>
+        <p>At Kenz-Awesome Fashion, your style is your statement.</p>
+        <a class="button-link" href="{% url 'contact' %}">Let's create your style ↗</a>
+    </div>
+</section>
+{% endblock %}

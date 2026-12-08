@@ -1,0 +1,29 @@
+{% extends "homepage/base.html" %}
+{% load static %}
+{% block title %}Contact | Kenz-Awesome Fashion{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/contact.css' %}">{% endblock %}
+{% block content %}
+<section class="contact-page">
+    <div class="contact-intro">
+        <p class="eyebrow">LET'S START A CONVERSATION</p>
+        <h1>Tell us what<br><em>you're imagining.</em></h1>
+        <p>Have a design in mind, a question about our work, or simply want to connect? Send us a message and let's talk.</p>
+    </div>
+    <div class="contact-paper">
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {% for field in form %}
+                <div class="form-field">
+                    {{ field.label_tag }}
+                    {{ field }}
+                    {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+                    {{ field.errors }}
+                </div>
+            {% endfor %}
+            <button class="submit-button" type="submit">Send your enquiry <span>↗</span></button>
+        </form>
+        <p class="contact-note">Your details are used only to respond to your enquiry.</p>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1933">
+    <title>{% block title %}Kenz-Awesome Fashion{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body id="top">
+    <header class="site-header">
+        <a class="site-brand" href="{% url 'home' %}">
+            <span class="site-brand-name">KENZ-AWESOME</span>
+            <span class="site-brand-tagline">FASHION · DESIGN · EXPRESSION</span>
+        </a>
+
+        <details class="site-menu">
+            <summary class="menu-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </summary>
+
+            <nav class="site-nav" aria-label="Main navigation">
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'about' %}">About</a>
+                <a href="{% url 'gallery' %}">Gallery</a>
+                <a href="{% url 'contact' %}">Contact</a>
+            </nav>
+        </details>
+
+    </header>
+
+    <main class="site-main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <p class="footer-kicker">A PERSONAL APPROACH TO STYLE</p>
+                <h2>Wear what feels <em>like you.</em></h2>
+                <p class="footer-description">
+                    Kenz-Awesome celebrates creativity, confidence and
+                    individuality through fashion.
+                </p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h3>EXPLORE</h3>
+                    <a href="{% url 'home' %}">Home</a>
+                    <a href="{% url 'about' %}">Our story</a>
+                    <a href="{% url 'gallery' %}">Gallery</a>
+                </div>
+                <div class="footer-column">
+                    <h3>CONNECT</h3>
+                    <a href="{% url 'contact' %}">Make an enquiry</a>
+                    <a href="{% url 'contact' %}">Request a design</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© {% now "Y" %} Kenz-Awesome Fashion. All rights reserved.</p>
+            <a href="#top">Back to top ↑</a>
+        </div>
+    </footer>
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

@@ -1,0 +1,23 @@
+:root {
+    --navy-dark: #0b1933;
+    --navy: #172f55;
+    --royal: #315c91;
+    --powder: #b8cce2;
+    --light: #e5edf6;
+    --paper: #e8d8b0;
+    --paper-light: #f3ead5;
+    --paper-dark: #c4aa78;
+    --ink: #4a3a26;
+    --brass: #9a7b3f;
+    --text: #17243a;
+    --muted: #687487;
+    --white: #fff;
+    --line: rgba(23, 47, 85, 0.16);
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: "Segoe UI", Arial, sans-serif;
+    --page-background: linear-gradient(135deg, #dce3ec, #f1f0ed 55%, #d9e0e9);
+    --shadow: 0 8px 25px rgba(11, 25, 51, 0.12);
+    --shadow-lg: 0 18px 45px rgba(11, 25, 51, 0.2);
+    --ease: 240ms ease;
+    --content-width: 1200px;
+}

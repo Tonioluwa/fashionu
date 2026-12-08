@@ -1,0 +1,15 @@
+
+# Database
+db.sqlite3
+
+# Secret settings
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Django generated files
+staticfiles/
