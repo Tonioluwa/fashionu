@@ -1,0 +1,240 @@
+.gallery-page {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 75px 6% 110px;
+}
+
+.gallery-intro {
+    max-width: 720px;
+    margin: 0 auto 75px;
+    text-align: center;
+}
+
+.gallery-intro h1 {
+    margin: 0 0 20px;
+    color: var(--navy-dark);
+    font-family: var(--serif);
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 400;
+    line-height: .98;
+}
+
+.gallery-intro h1 em {
+    color: var(--brass);
+}
+
+.gallery-intro>p:not(.eyebrow) {
+    max-width: 560px;
+    margin: 0 auto 24px;
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+.gallery-count {
+    display: inline-block;
+    padding: 7px 13px;
+    border: 1px solid var(--paper-dark);
+    color: var(--ink);
+    font-size: .62rem;
+    letter-spacing: .16em;
+}
+
+.scrapbook-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 65px 55px;
+}
+
+.memory-card {
+    position: relative;
+    width: min(100%, 460px);
+    padding: 15px 15px 22px;
+    background: #f5eedf;
+    box-shadow: 0 12px 28px rgba(48, 38, 22, .16);
+}
+
+.memory-card:nth-child(4n+1) {
+    transform: rotate(-2.2deg);
+}
+
+.memory-card:nth-child(4n+2) {
+    margin-top: 55px;
+    transform: rotate(1.8deg);
+}
+
+.memory-card:nth-child(4n+3) {
+    margin-left: 8%;
+    transform: rotate(1.5deg);
+}
+
+.memory-card:nth-child(4n) {
+    margin-top: 35px;
+    transform: rotate(-1.6deg);
+}
+
+.memory-photo-wrap {
+    overflow: hidden;
+    background: #e2d6bd;
+}
+
+.memory-photo-button {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+}
+
+.memory-photo-button img {
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    transition: transform 450ms ease;
+}
+
+.memory-photo-button:hover img {
+    transform: scale(1.035);
+}
+
+.photo-open {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 7px 10px;
+    background: rgba(11, 25, 51, .82);
+    color: white;
+    font-size: .6rem;
+    letter-spacing: .13em;
+    opacity: 0;
+    transition: opacity var(--ease);
+}
+
+.memory-photo-button:hover .photo-open,
+.memory-photo-button:focus-visible .photo-open {
+    opacity: 1;
+}
+
+.memory-caption {
+    padding: 17px 7px 0;
+    color: var(--ink);
+}
+
+.memory-label {
+    color: var(--brass);
+    font-size: .58rem;
+    letter-spacing: .15em;
+}
+
+.memory-caption h2 {
+    margin: 6px 0 2px;
+    color: var(--navy-dark);
+    font-family: var(--serif);
+    font-size: 1.45rem;
+    font-weight: 400;
+}
+
+.memory-caption p {
+    margin: 0;
+    color: #766a57;
+    font-family: var(--serif);
+    font-size: .88rem;
+    font-style: italic;
+}
+
+.memory-tape {
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    width: 75px;
+    height: 23px;
+    background: rgba(207, 190, 148, .72);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, .08);
+    transform: translateX(-50%) rotate(-3deg);
+}
+
+.gallery-empty {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 65px 8%;
+    text-align: center;
+}
+
+.gallery-empty h2 {
+    color: var(--navy-dark);
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    font-weight: 400;
+}
+
+.gallery-empty p:not(.eyebrow) {
+    color: var(--muted);
+}
+
+.gallery-lightbox {
+    position: fixed;
+    max-width: min(92vw, 1000px);
+    max-height: 92vh;
+    padding: 15px;
+    border: 1px solid var(--paper-dark);
+    background: #f5eedf;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, .4);
+}
+
+.gallery-lightbox::backdrop {
+    background: rgba(5, 12, 25, .86);
+}
+
+.gallery-lightbox img {
+    max-width: 100%;
+    max-height: calc(92vh - 30px);
+    object-fit: contain;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    z-index: 1;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--navy-dark);
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+@media (max-width:680px) {
+    .gallery-page {
+        padding: 55px 6% 75px;
+    }
+
+    .gallery-intro {
+        margin-bottom: 50px;
+    }
+
+    .scrapbook-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .memory-card,
+    .memory-card:nth-child(n) {
+        width: min(100%, 440px);
+        margin: 0 auto;
+        transform: rotate(-1deg);
+    }
+
+    .memory-card:nth-child(even) {
+        transform: rotate(1.2deg);
+    }
+
+    .photo-open {
+        opacity: 1;
+    }
+}

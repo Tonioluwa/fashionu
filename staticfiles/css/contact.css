@@ -1,0 +1,117 @@
+.contact-page {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    align-items: start;
+    gap: clamp(35px, 7vw, 90px);
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 85px 6% 110px;
+}
+
+.contact-intro h1 {
+    margin: 0 0 25px;
+    color: var(--navy-dark);
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 5vw, 4.8rem);
+    font-weight: 400;
+    line-height: 1.05;
+}
+
+.contact-intro h1 em {
+    color: var(--royal);
+}
+
+.contact-intro>p:last-child {
+    max-width: 420px;
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+.contact-paper {
+    padding: clamp(28px, 5vw, 55px);
+    border: 1px solid var(--paper-dark);
+    background: var(--paper-light);
+    background-image: radial-gradient(circle at 10% 15%, rgba(150, 100, 40, .1), transparent 25%), radial-gradient(circle at 90% 90%, rgba(150, 100, 40, .08), transparent 28%);
+    box-shadow: var(--shadow-lg), inset 0 0 30px rgba(110, 75, 30, .07);
+}
+
+.form-field {
+    display: grid;
+    gap: 7px;
+    margin-bottom: 21px;
+}
+
+.form-field label {
+    color: var(--royal);
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.form-field input,
+.form-field textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--paper-dark);
+    border-radius: 2px;
+    background: rgba(255, 255, 255, .48);
+    color: var(--ink);
+    outline: none;
+    transition: border-color var(--ease), box-shadow var(--ease);
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+    border-color: var(--royal);
+    box-shadow: 0 0 0 3px rgba(49, 92, 145, .13);
+}
+
+.form-field textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.form-field .errorlist,
+.contact-paper .errorlist {
+    margin: 0;
+    padding-left: 18px;
+    color: #9b3434;
+    font-size: .82rem;
+}
+
+.submit-button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-top: 10px;
+    padding: 15px 18px;
+    border: 1px solid var(--navy-dark);
+    background: var(--navy-dark);
+    color: var(--white);
+    cursor: pointer;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    transition: background var(--ease), color var(--ease);
+}
+
+.submit-button:hover {
+    background: var(--brass);
+    border-color: var(--brass);
+}
+
+.contact-note {
+    margin: 18px 0 0;
+    color: var(--muted);
+    font-size: .75rem;
+}
+
+@media (max-width:760px) {
+    .contact-page {
+        grid-template-columns: 1fr;
+        padding-top: 60px;
+    }
+}
